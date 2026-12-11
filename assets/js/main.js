@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (clockEl) {
     setInterval(() => {
       const now = new Date();
-      clockEl.textContent = now.toLocaleTimeString('id-ID', { hour12: false }) + ' WIB';
+      clockEl.textContent = now.toLocaleTimeString('en-GB', { hour12: false });
     }, 1000);
   }
 
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
         gradient: { shade: 'dark', type: 'horizontal', shadeIntensity: 0.5, gradientToColors: ['#10b981'], inverseColors: true, opacityFrom: 1, opacityTo: 1, stops: [0, 100] }
       },
       stroke: { dashArray: 4 },
-      labels: ['SKOR OEE AKTUAL']
+      labels: ['ACTUAL OEE SCORE']
     });
     oeeGauge.render();
   }
@@ -45,9 +45,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (hourlyContainer && typeof ApexCharts !== 'undefined') {
     const hourlyChart = new ApexCharts(hourlyContainer, {
       series: [
-        { name: 'Target Standar (Pcs)', data: [1800, 1800, 1800, 1800, 1800, 1800, 1800, 1800] },
-        { name: 'Output Aktual Metal (Pcs)', data: [1650, 1720, 1790, 1680, 1820, 1850, 1760, 1810] },
-        { name: 'Output Aktual Vislon (Pcs)', data: [1450, 1520, 1610, 1590, 1640, 1710, 1680, 1720] }
+        { name: 'Standard Target (Pcs)', data: [1800, 1800, 1800, 1800, 1800, 1800, 1800, 1800] },
+        { name: 'Actual Metal Output (Pcs)', data: [1650, 1720, 1790, 1680, 1820, 1850, 1760, 1810] },
+        { name: 'Actual Vislon Output (Pcs)', data: [1450, 1520, 1610, 1590, 1640, 1710, 1680, 1720] }
       ],
       chart: { height: 280, type: 'line', toolbar: { show: false }, fontFamily: 'Plus Jakarta Sans, sans-serif' },
       colors: ['#94a3b8', '#1e3e62', '#ff6500'],
