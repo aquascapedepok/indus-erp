@@ -57,7 +57,7 @@
       <div class="d-none d-md-flex align-items-center gap-2 bg-light px-3 py-1 rounded border">
         <i class="bi bi-clock-history text-secondary"></i>
         <span class="fw-semibold small" id="plantClock">11:38:00</span>
-        <span class="badge" style="background: #ff6500;">Shift 1 (Morning)</span>
+        <span class="badge" style="background: #ff6500;" id="shiftBadge">Shift 1 (Morning)</span>
       </div>
 
       <div class="dropdown">
@@ -115,7 +115,7 @@
             <div class="border-end border-secondary border-opacity-25"></div>
             <div>
               <small class="text-secondary d-block" style="font-size: 0.7rem;">Line Status</small>
-              <strong class="text-success fs-6"><i class="bi bi-check-circle me-1"></i>Optimal</strong>
+              <strong class="text-warning fs-6"><i class="bi bi-graph-up-arrow me-1"></i>Above Minimum</strong>
             </div>
           </div>
         </div>
@@ -183,7 +183,7 @@
                   <div class="text-muted" style="font-size: 0.75rem;">OEE = 92.4% (Availability) × 88.6% (Performance) × 98.1% (Quality) = <strong>80.3%</strong></div>
                 </div>
               </div>
-              <span class="badge px-3 py-2 text-white fw-bold" style="background: #10b981;">WORLD CLASS STANDARDS PASSED</span>
+              <span class="badge px-3 py-2 text-white fw-bold" id="oeeStatusBadge" data-oee="80.3" style="background: #f59e0b;">BELOW WORLD-CLASS TARGET (85%)</span>
             </div>
           </div>
         </div>
@@ -195,7 +195,7 @@
         <div class="card border-0 shadow-sm p-4 bg-white h-100">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
-              <h5 class="fw-bold mb-0">Hourly Production Output Trend (Shift 1)</h5>
+              <h5 class="fw-bold mb-0" id="shiftChartTitle">Hourly Production Output Trend (Shift 1)</h5>
               <small class="text-muted">Ideal capacity vs actual output comparison for the Metal & Vislon lines</small>
             </div>
           </div>
