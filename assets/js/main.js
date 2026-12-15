@@ -7,13 +7,62 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Shift follows the local clock: Shift 1 = 06–14, Shift 2 = 14–22,
+  // Shift 3 = 22–06. The badge and chart title update with the clock.
+  function currentShift(now) {
+    const h = now.getHours();
+    if (h >= 6 && h < 14) return { num: 1, name: 'Morning', startHour: 6 };
+    if (h >= 14 && h < 22) return { num: 2, name: 'Afternoon', startHour: 14 };
+    return { num: 3, name: 'Night', startHour: 22 };
+  }
+  function applyShift() {
+    const shift = currentShift(new Date());
+    const badge = document.getElementById('shiftBadge');
+    if (badge) badge.textContent = `Shift ${shift.num} (${shift.name})`;
+    const title = document.getElementById('shiftChartTitle');
+    if (title) title.textContent = `Hourly Production Output Trend (Shift ${shift.num})`;
+    return shift;
+  }
+  const shift = applyShift();
+
   const clockEl = document.getElementById('plantClock');
   if (clockEl) {
-    setInterval(() => {
+    const tick = () => {
       const now = new Date();
       clockEl.textContent = now.toLocaleTimeString('en-GB', { hour12: false });
-    }, 1000);
+      applyShift();
+    };
+    tick();
+    setInterval(tick, 1000);
   }
+
+  // OEE status badge: "world class" only at or above the 85% target.
+  const oeeBadge = document.getElementById('oeeStatusBadge');
+  if (oeeBadge) {
+    const oee = parseFloat(oeeBadge.dataset.oee || '0');
+    if (oee >= 85) {
+      oeeBadge.textContent = 'WORLD CLASS STANDARDS PASSED';
+      oeeBadge.style.background = '#10b981';
+    } else {
+      oeeBadge.textContent = `BELOW WORLD-CLASS TARGET (85%) — ${oee.toFixed(1)}%`;
+      oeeBadge.style.background = '#f59e0b';
+    }
+  }
+
+  // Kanban badge sync: badge text always equals the cards shown.
+  document.querySelectorAll('[data-kanban-col]').forEach(col => {
+    const badge = col.querySelector('.js-card-count');
+    if (badge) badge.textContent = col.querySelectorAll('.kanban-card').length;
+  });
+
+  // Relative target dates so demo dates never go stale.
+  document.querySelectorAll('[data-target-offset]').forEach(el => {
+    const offset = parseInt(el.dataset.targetOffset, 10) || 0;
+    const d = new Date();
+    d.setDate(d.getDate() + offset);
+    const label = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    el.textContent = offset === 0 ? `Today ${label}` : offset === 1 ? `Tomorrow ${label}` : label;
+  });
 
   const oeeGaugeContainer = document.querySelector("#oeeMasterGauge");
   if (oeeGaugeContainer && typeof ApexCharts !== 'undefined') {
@@ -52,7 +101,21 @@ document.addEventListener('DOMContentLoaded', () => {
       chart: { height: 280, type: 'line', toolbar: { show: false }, fontFamily: 'Plus Jakarta Sans, sans-serif' },
       colors: ['#94a3b8', '#1e3e62', '#ff6500'],
       stroke: { width: [2, 3, 3], curve: 'smooth', dashArray: [5, 0, 0] },
-      xaxis: { categories: ['07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00'] },
+      // Hour labels follow the current shift (8 hours from shift start).
+      xaxis: {
+        categories: Array.from({ length: 8 }, (_, i) => {
+          const h = (shift.startHour + i) % 24;
+          return String(h).padStart(2, '0') + ':00';
+        })
+      },
+      // Honest axis: start at zero so output fluctuation is not exaggerated.
+      yaxis: {
+        min: 0,
+        max: 2000,
+        tickAmount: 5,
+        title: { text: 'Output (Pcs / hour)' },
+        labels: { formatter: val => Math.round(val).toLocaleString('en-US') }
+      },
       legend: { position: 'top', horizontalAlign: 'right' }
     });
     hourlyChart.render();
