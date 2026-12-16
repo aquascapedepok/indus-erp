@@ -28,3 +28,19 @@ Disiapkan Dadang, 16 Desember 2026, dari demo versi `main` terbaru
 
 Catatan: cover ini dibuat dari tangkapan layar demo asli (bukan gambar AI).
 Branch `assets/gumroad-covers` hanya untuk aset; jangan digabung ke `main`.
+
+## Video promo (baru, 16 Des 2026)
+
+Folder `video/` berisi video promo portofolio IndusERP dari rekaman layar
+demo asli, narasi bahasa Indonesia, teks fitur di layar, brand Havenara:
+
+- `video/induserp-promo-vertikal.mp4` — 1080×1920, ±37 detik, untuk
+  Threads, Instagram Reels, TikTok, dan portofolio Fastwork.
+- `video/induserp-promo-lanskap.mp4` — 1920×1080, ±37 detik, untuk video
+  produk Gumroad (bila didukung) dan lampiran proposal Fastwork.
+- `video/naskah-video-promo-induserp.md` — naskah narasi per segmen.
+
+Isi: OEE Overview → tren produksi vs target → floorplan 14 mesin (klik
+mesin, panel inspeksi) → kanban SPK → penutup live demo. Tim kreator
+silakan mengunggah video lanskap ke halaman produk Gumroad dan menyebarkan
+versi vertikal ke media sosial Havenara.
